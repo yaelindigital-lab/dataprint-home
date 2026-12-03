@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="174" height="36" viewBox="0 0 174 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<g id="Swatch">
+<circle cx="18" cy="18" r="18" fill="#5CC9B7"/>
+<circle cx="18" cy="18" r="17" stroke-width="2" stroke="#F5F3EE" stroke-opacity="0.12"/>
+</g>
+<g id="Swatch_2">
+<circle cx="64" cy="18" r="18" fill="#C3986B"/>
+<circle cx="64" cy="18" r="17" stroke-width="2" stroke="#F5F3EE" stroke-opacity="0.12"/>
+</g>
+<g id="Swatch_3">
+<circle cx="110" cy="18" r="18" fill="#1D1A2A"/>
+<circle cx="110" cy="18" r="17" stroke-width="2" stroke="#F5F3EE" stroke-opacity="0.12"/>
+</g>
+<circle id="Swatch_4" cx="156" cy="18" r="16.5" fill="#F2F0EA" stroke-width="3" stroke="#5CC9B7"/>
+</g>
+</svg>
