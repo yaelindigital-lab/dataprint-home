@@ -27,12 +27,12 @@
         });
         n.replaceWith(frag);
       });
-      h.style.setProperty('--step', Math.min(45, 1100 / Math.max(i, 1)) + 'ms');
+      h.style.setProperty('--step', Math.min(70, 1600 / Math.max(i, 1)) + 'ms');
       h.classList.add('tw');
     });
   }
 
-  // Reveal elements as they enter the viewport
+  // Reveal elements as they enter the viewport (after the fonts are in, so the letters print in the real typeface)
   const items = document.querySelectorAll('[data-r]');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(el => el.classList.add('in'));
@@ -40,7 +40,21 @@
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    items.forEach(el => io.observe(el));
+    const start = () => items.forEach(el => io.observe(el));
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start);
+  }
+
+  // Contact buttons open a WhatsApp / email chooser
+  const dlg = document.getElementById('contact-dialog');
+  if (dlg && dlg.showModal) {
+    document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      dlg.showModal();
+    }));
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+    });
+    dlg.querySelectorAll('.contact__opt').forEach(a => a.addEventListener('click', () => dlg.close()));
   }
 
   // Swatch fan: open on load, then lift one swatch at a time until the visitor interacts

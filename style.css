@@ -43,8 +43,39 @@ ul { list-style: none; }
 /* ---------- headings print letter by letter ---------- */
 .tw[data-r] { opacity: 1; transform: none; }
 .tw-w { display: inline-block; white-space: nowrap; }
-.tw-c { display: inline-block; opacity: 0; transform: scale(1.35); filter: blur(.4rem); transform-origin: 50% 70%; }
-.in .tw-c { opacity: 1; transform: none; filter: none; transition: opacity .35s ease-out, transform .45s var(--ease), filter .45s ease-out; transition-delay: calc(var(--c) * var(--step, 40ms) + var(--d, 0) * 110ms + 120ms); }
+.tw-c { display: inline-block; opacity: 0; transform: translateY(-.18em) scale(1.6); filter: blur(.25em); transform-origin: 50% 80%; }
+.in .tw-c { opacity: 1; transform: none; filter: none; transition: opacity .3s ease-out, transform .55s var(--ease), filter .5s ease-out; transition-delay: calc(var(--c) * var(--step, 60ms) + var(--d, 0) * 110ms + 150ms); }
+
+/* ---------- contact chooser ---------- */
+.contact { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 32px); color: var(--paper); overflow: visible; }
+.contact::backdrop { background: rgba(16,14,30,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.contact[open] { animation: dlg-in .45s var(--ease); }
+.contact[open]::backdrop { animation: fade-in .35s ease-out; }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes fade-in { from { opacity: 0; } }
+.contact__box { position: relative; width: 560px; max-width: 100%; padding: 40px; border-radius: 28px; background: var(--ink); border: 1px solid rgba(245,243,238,.12); box-shadow: 0 30px 80px rgba(8,5,20,.5); display: flex; flex-direction: column; gap: 12px; }
+.contact__x { position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(245,243,238,.16); color: var(--paper); font-size: 14px; transition: background .25s; }
+.contact__x:hover { background: rgba(245,243,238,.08); }
+.contact__title { font-size: 40px; line-height: 1.1; font-weight: 700; color: var(--paper); }
+.contact__title .hand { font-size: 1.6em; line-height: 0; }
+.contact__lead { font-size: 18px; line-height: 1.4; color: rgba(245,243,238,.72); margin-bottom: 12px; }
+.contact__opts { display: flex; flex-direction: column; gap: 12px; }
+.contact__opt { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; border: 1px solid rgba(245,243,238,.12); background: rgba(245,243,238,.04); transition: background .3s, border-color .3s, transform .3s var(--ease); }
+.contact__opt:hover, .contact__opt:focus-visible { transform: translateY(-2px); border-color: var(--mint); background: rgba(92,201,183,.1); outline: none; }
+.contact__ic { width: 52px; height: 52px; flex: none; border-radius: 999px; display: grid; place-items: center; }
+.contact__opt--wa .contact__ic { background: var(--mint); color: var(--night); }
+.contact__opt--mail .contact__ic { background: var(--paper); color: var(--night); }
+.contact__txt { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.contact__txt b { font-size: 22px; line-height: 1.2; font-weight: 700; }
+.contact__txt span { font-size: 15px; line-height: 1.4; color: rgba(245,243,238,.64); }
+.contact__go { font-style: normal; font-size: 20px; color: var(--mint); transition: transform .3s var(--ease); }
+.contact__opt:hover .contact__go { transform: translateX(-4px); }
+@media (max-width: 767px) {
+  .contact__box { padding: 28px 20px 22px; border-radius: 24px; }
+  .contact__title { font-size: 32px; }
+  .contact__opt { padding: 14px 16px; gap: 12px; }
+  .contact__ic { width: 44px; height: 44px; }
+}
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; border-radius: 999px; font-weight: 700; white-space: nowrap; transition: transform .3s var(--ease), box-shadow .3s var(--ease), filter .3s; }
