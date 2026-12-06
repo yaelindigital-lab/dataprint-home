@@ -74,6 +74,20 @@
     }
   }
 
+  // Video button: play the YouTube video in a lightbox
+  const vdlg = document.getElementById('video-dialog');
+  const vbox = vdlg?.querySelector('.video-dlg__frame');
+  if (vdlg && vdlg.showModal) {
+    document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = encodeURIComponent(a.dataset.video);
+      vbox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="העשייה שלנו" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      vdlg.showModal();
+    }));
+    vdlg.addEventListener('click', e => { if (e.target === vdlg || e.target.closest('[data-close]')) vdlg.close(); });
+    vdlg.addEventListener('close', () => { vbox.innerHTML = ''; });
+  }
+
   // Mobile / tablet menu
   const hdr = document.querySelector('.hdr');
   const burger = document.querySelector('.hdr__burger');

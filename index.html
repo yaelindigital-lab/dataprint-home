@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Heebo:wght@400;500;700&family=Playpen+Sans+Hebrew&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -186,7 +186,7 @@
       <img class="portrait__img" src="assets/f7eb8.webp" alt="מאיר ליברמן, מנכ״ל דטה פרינט, בבית הדפוס" loading="lazy">
       <i class="portrait__shade"></i>
       <figcaption class="portrait__label"><b>מאיר ליברמן</b><span>מנכ״ל דטה פרינט</span></figcaption>
-      <a class="video-btn" href="#service"><span class="video-btn__play"><img src="assets/60893.svg" alt="" width="52" height="52"></span>לצפייה בעשייה שלנו</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=zWNJx9YZfQA" data-video="zWNJx9YZfQA" aria-haspopup="dialog"><span class="video-btn__play"><img src="assets/60893.svg" alt="" width="52" height="52"></span>לצפייה בעשייה שלנו</a>
     </figure>
   </div>
 
@@ -386,6 +386,11 @@
   </div>
 </dialog>
 
-<script src="main.js?v=4" defer></script>
+<dialog class="video-dlg" id="video-dialog" aria-label="סרטון: העשייה שלנו">
+  <button class="video-dlg__x" type="button" aria-label="סגירת הסרטון" data-close>✕</button>
+  <div class="video-dlg__frame"></div>
+</dialog>
+
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
