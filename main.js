@@ -2,6 +2,36 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Headings: split into letters so they "print" one by one when revealed
+  if (!reduce) {
+    document.querySelectorAll('.hero__title, .h2, .final__title, .works__cta p, .cat__title, .step h3, .post h3').forEach(h => {
+      const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let i = 0;
+      nodes.forEach(n => {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const word = document.createElement('span');
+          word.className = 'tw-w';
+          for (const ch of part) {
+            const c = document.createElement('span');
+            c.className = 'tw-c';
+            c.textContent = ch;
+            c.style.setProperty('--c', i++);
+            word.append(c);
+          }
+          frag.append(word);
+        });
+        n.replaceWith(frag);
+      });
+      h.style.setProperty('--step', Math.min(45, 1100 / Math.max(i, 1)) + 'ms');
+      h.classList.add('tw');
+    });
+  }
+
   // Reveal elements as they enter the viewport
   const items = document.querySelectorAll('[data-r]');
   if (reduce || !('IntersectionObserver' in window)) {

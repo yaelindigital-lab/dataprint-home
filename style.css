@@ -40,6 +40,12 @@ ul { list-style: none; }
 [data-r] { opacity: 0; transform: translateY(2.8rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
 [data-r].in { opacity: 1; transform: none; }
 
+/* ---------- headings print letter by letter ---------- */
+.tw[data-r] { opacity: 1; transform: none; }
+.tw-w { display: inline-block; white-space: nowrap; }
+.tw-c { display: inline-block; opacity: 0; transform: scale(1.35); filter: blur(.4rem); transform-origin: 50% 70%; }
+.in .tw-c { opacity: 1; transform: none; filter: none; transition: opacity .35s ease-out, transform .45s var(--ease), filter .45s ease-out; transition-delay: calc(var(--c) * var(--step, 40ms) + var(--d, 0) * 110ms + 120ms); }
+
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; border-radius: 999px; font-weight: 700; white-space: nowrap; transition: transform .3s var(--ease), box-shadow .3s var(--ease), filter .3s; }
 .btn:hover { transform: translateY(-.2rem); }
@@ -544,6 +550,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-r] { opacity: 1; transform: none; transition: none; }
+  .tw-c { opacity: 1; transform: none; filter: none; }
   .sw { transition: none; }
   .clients__track, .marquee__track { animation: none; }
 }
