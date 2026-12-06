@@ -4,7 +4,7 @@
 
   // Headings: split into letters so they "print" one by one when revealed
   if (!reduce) {
-    document.querySelectorAll('.hero__title, .h2, .final__title, .works__cta p, .cat__title, .step h3, .post h3').forEach(h => {
+    document.querySelectorAll('.hero__title, .h2, .final__title').forEach(h => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
