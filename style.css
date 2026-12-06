@@ -56,7 +56,7 @@ ul { list-style: none; }
 .contact__box { position: relative; width: 560px; max-width: 100%; padding: 40px; border-radius: 28px; background: var(--ink); border: 1px solid rgba(245,243,238,.12); box-shadow: 0 30px 80px rgba(8,5,20,.5); display: flex; flex-direction: column; gap: 12px; }
 .contact__x { position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(245,243,238,.16); color: var(--paper); font-size: 14px; transition: background .25s; }
 .contact__x:hover { background: rgba(245,243,238,.08); }
-.contact__title { font-size: 40px; line-height: 1.1; font-weight: 700; color: var(--paper); }
+.contact__title { font-size: 40px; line-height: 1.1; font-weight: 700; color: var(--paper); margin-bottom: 16px; }
 .contact__title .hand { font-size: 1.6em; line-height: 0; }
 .contact__lead { font-size: 18px; line-height: 1.4; color: rgba(245,243,238,.72); margin-bottom: 12px; }
 .contact__opts { display: flex; flex-direction: column; gap: 12px; }
