@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Heebo:wght@400;500;700&family=Playpen+Sans+Hebrew&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -205,7 +205,7 @@
       <div class="door">
         <i class="door__frame"></i>
         <img class="door__knob" src="assets/0e0a4.svg" alt="" width="20" height="20">
-        <div class="plate"><b>משפחת כהן</b><span>ברוכים הבאים</span></div>
+        <div class="plate" data-font="hand" data-color="white" data-size="s" aria-live="polite"><b>משפחת כהן</b><span>ברוכים הבאים</span></div>
       </div>
       <div class="ctrls">
         <label class="ctrls__lbl" for="sign-text">הטקסט על השלט</label>
@@ -214,28 +214,33 @@
           <div class="ctrls__group">
             <span class="ctrls__lbl">פונט</span>
             <div class="chips" data-group="font">
-              <button class="chip is-on" type="button">בולד</button>
-              <button class="chip chip--hand" type="button">כתב יד</button>
-              <button class="chip" type="button">צר</button>
-              <button class="chip" type="button">עדין</button>
+              <button class="chip" type="button" data-v="bold" aria-pressed="false">בולד</button>
+              <button class="chip chip--hand is-on" type="button" data-v="hand" aria-pressed="true">כתב יד</button>
+              <button class="chip" type="button" data-v="narrow" aria-pressed="false">צר</button>
+              <button class="chip" type="button" data-v="light" aria-pressed="false">עדין</button>
             </div>
           </div>
           <div class="ctrls__group ctrls__group--end">
             <span class="ctrls__lbl">צבע</span>
-            <img src="assets/0f54a.svg" alt="צבעים: מנטה, עץ, שחור, לבן" width="174" height="36">
+            <div class="swatches chips" data-group="color">
+              <button class="swatch" type="button" data-v="mint" style="--c:#5cc9b7" aria-label="מנטה" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-v="wood" style="--c:#c3986b" aria-label="עץ" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-v="black" style="--c:#1d1a2a" aria-label="שחור" aria-pressed="false"></button>
+              <button class="swatch is-on" type="button" data-v="white" style="--c:#f2f0ea" aria-label="לבן" aria-pressed="true"></button>
+            </div>
           </div>
         </div>
         <div class="ctrls__group">
           <span class="ctrls__lbl">גודל</span>
           <div class="chips" data-group="size">
-            <button class="chip is-on" type="button">20×10 ס״מ</button>
-            <button class="chip" type="button">30×12 ס״מ</button>
-            <button class="chip" type="button">40×15 ס״מ</button>
+            <button class="chip is-on" type="button" data-v="s" data-price="149" aria-pressed="true">20×10 ס״מ</button>
+            <button class="chip" type="button" data-v="m" data-price="179" aria-pressed="false">30×12 ס״מ</button>
+            <button class="chip" type="button" data-v="l" data-price="219" aria-pressed="false">40×15 ס״מ</button>
           </div>
         </div>
       </div>
       <div class="designer__foot">
-        <div class="designer__price"><span>המחיר שלכם</span><b dir="ltr">149 ₪</b></div>
+        <div class="designer__price"><span>המחיר שלכם</span><b dir="ltr"><span class="js-price">149</span> ₪</b></div>
         <button class="btn btn--teal" type="button"><img src="assets/24a9b.svg" alt="" width="20" height="20">הוספה לסל</button>
       </div>
     </div>
@@ -258,7 +263,7 @@
     </div>
     <div class="g-art">
       <img class="g-art__img" src="assets/6a7f8.webp" alt="עמדת עיצוב במחלקת הגרפיקה" loading="lazy" data-r>
-      <div class="proof" data-r style="--d:2"><i style="background:#00aeef"></i><i style="background:#ec008c"></i><i style="background:#ffe100"></i><i style="background:#5cc9b7"></i><small>PROOF · OK</small></div>
+      <div class="proof" data-r style="--d:2"><i style="background:#00aeef;--k:0"></i><i style="background:#ec008c;--k:1"></i><i style="background:#ffe100;--k:2"></i><i style="background:#5cc9b7;--k:3"></i><small>PROOF · OK</small></div>
     </div>
   </div>
 </section>
@@ -391,6 +396,6 @@
   <div class="video-dlg__frame"></div>
 </dialog>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

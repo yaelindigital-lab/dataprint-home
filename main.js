@@ -100,16 +100,51 @@
     hdr.classList.remove('is-open'); burger?.setAttribute('aria-expanded', 'false');
   }));
 
-  // Door-sign demo: live text + chip toggles
+  // Count-up for numbers ("98%", "4.9", "9/10")
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const countTo = (el, to, dec = 0, from = 0, dur = 1600) => {
+    if (reduce) { el.textContent = to.toFixed(dec); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      el.textContent = (from + (to - from) * ease(t)).toFixed(dec);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const stats = document.querySelector('.stats');
+  if (stats) {
+    const nums = [...stats.querySelectorAll('.stat b')].map(b => {
+      const tn = [...b.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
+      const m = tn.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);
+      const span = document.createElement('span');
+      const dec = (m[1].split('.')[1] || '').length;
+      span.textContent = (0).toFixed(dec);
+      tn.replaceWith(span, m[2]);
+      return { span, to: parseFloat(m[1]), dec };
+    });
+    const run = () => nums.forEach((n, i) => setTimeout(() => countTo(n.span, n.to, n.dec), i * 120));
+    if (reduce || !('IntersectionObserver' in window)) run();
+    else {
+      const sio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sio.disconnect(); setTimeout(run, 300); } }, { threshold: .35 });
+      sio.observe(stats);
+    }
+  }
+
+  // Door-sign designer: live text, font, colour and size (with price)
   const input = document.getElementById('sign-text');
-  const plate = document.querySelector('.plate b');
+  const plateBox = document.querySelector('.plate');
+  const plate = plateBox?.querySelector('b');
+  const price = document.querySelector('.js-price');
   input?.addEventListener('input', () => { plate.textContent = input.value || 'משפחת כהן'; });
-  const fonts = { 'בולד': '"Discovery", sans-serif', 'כתב יד': '"Yael", cursive', 'צר': '"Heebo", sans-serif', 'עדין': '"Playpen Sans Hebrew", cursive' };
-  document.querySelectorAll('.chips').forEach(group => {
+  document.querySelectorAll('.designer .chips').forEach(group => {
     group.addEventListener('click', e => {
-      const chip = e.target.closest('.chip'); if (!chip) return;
-      group.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-on', c === chip));
-      if (group.dataset.group === 'font') plate.style.fontFamily = fonts[chip.textContent.trim()];
+      const opt = e.target.closest('button'); if (!opt || opt.classList.contains('is-on')) return;
+      group.querySelectorAll('button').forEach(c => { c.classList.toggle('is-on', c === opt); c.setAttribute('aria-pressed', c === opt); });
+      const key = group.dataset.group;
+      plateBox.dataset[key] = opt.dataset.v;
+      if (key === 'font') { plateBox.classList.remove('is-swap'); void plateBox.offsetWidth; plateBox.classList.add('is-swap'); }
+      if (key === 'size' && price) countTo(price, +opt.dataset.price, 0, +price.textContent, 500);
     });
   });
 
