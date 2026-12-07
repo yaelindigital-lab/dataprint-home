@@ -2,7 +2,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Headings: split into letters so they "print" one by one when revealed
+  // Headings: split into words that are revealed one after another, right to left like a brush stroke
   if (!reduce) {
     document.querySelectorAll('.hero__title, .chero__title, .phero__title, .h2, .final__title').forEach(h => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
@@ -16,18 +16,12 @@
           if (/^\s+$/.test(part)) { frag.append(part); return; }
           const word = document.createElement('span');
           word.className = 'tw-w';
-          for (const ch of part) {
-            const c = document.createElement('span');
-            c.className = 'tw-c';
-            c.textContent = ch;
-            c.style.setProperty('--c', i++);
-            word.append(c);
-          }
+          word.textContent = part;
+          word.style.setProperty('--w', i++);
           frag.append(word);
         });
         n.replaceWith(frag);
       });
-      h.style.setProperty('--step', Math.min(45, 1100 / Math.max(i, 1)) + 'ms');
       h.classList.add('tw');
     });
   }
