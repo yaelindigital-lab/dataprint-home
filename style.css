@@ -41,10 +41,16 @@ ul { list-style: none; }
 [data-r].in { opacity: 1; transform: none; }
 
 /* ---------- headings print letter by letter ---------- */
-.tw[data-r] { opacity: 1; transform: none; }
 .tw-w { display: inline-block; white-space: nowrap; }
-.tw-c { display: inline-block; opacity: 0; transform: translateY(-.18em) scale(1.6); filter: blur(.25em); transform-origin: 50% 80%; }
-.in .tw-c { opacity: 1; transform: none; filter: none; transition: opacity .3s ease-out, transform .55s var(--ease), filter .5s ease-out; transition-delay: calc(var(--c) * var(--step, 60ms) + var(--d, 0) * 110ms + 150ms); }
+.tw[data-r] { opacity: 1; transform: none; transition: none; }
+/* print-head pass: each letter is laid down top to bottom while its cyan/magenta plates slide into register */
+.tw-c { display: inline-block; clip-path: inset(-60% -40% 160% -40%); }
+.in .tw-c { clip-path: none; animation: tw-print .9s cubic-bezier(.3,.7,.2,1) backwards; animation-delay: calc(var(--c) * var(--step, 40ms) + var(--d, 0) * 110ms + 150ms); }
+@keyframes tw-print {
+  0% { clip-path: inset(-60% -40% 160% -40%); text-shadow: .06em .02em 0 rgba(230,64,166,.7), -.06em -.02em 0 rgba(0,163,224,.7); }
+  45% { clip-path: inset(-60% -40% -60% -40%); text-shadow: .03em .01em 0 rgba(230,64,166,.45), -.03em -.01em 0 rgba(0,163,224,.45); }
+  100% { clip-path: inset(-60% -40% -60% -40%); text-shadow: 0 0 0 rgba(230,64,166,0), 0 0 0 rgba(0,163,224,0); }
+}
 
 /* ---------- contact chooser ---------- */
 .contact { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 32px); color: var(--paper); overflow: visible; }
@@ -1004,7 +1010,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-r] { opacity: 1; transform: none; transition: none; }
-  .tw-c { opacity: 1; transform: none; filter: none; }
+  .tw-c { clip-path: none; animation: none; }
   .sw { transition: none; }
   .clients__track, .marquee__track { animation: none; }
   .video-btn, .video-btn__play img, .video-btn__play::before, .video-btn__play::after { animation: none; }

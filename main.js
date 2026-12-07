@@ -27,7 +27,7 @@
         });
         n.replaceWith(frag);
       });
-      h.style.setProperty('--step', Math.min(70, 1600 / Math.max(i, 1)) + 'ms');
+      h.style.setProperty('--step', Math.min(45, 1100 / Math.max(i, 1)) + 'ms');
       h.classList.add('tw');
     });
   }
