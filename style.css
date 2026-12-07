@@ -958,10 +958,9 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 }
 
 /* ---------- review markers: content added by the developer, awaiting approval ---------- */
-.tbc { background: rgba(255,214,0,.42); box-shadow: 0 0 0 .2rem rgba(255,214,0,.42); border-radius: .4rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; }
-button.tbc, .pcard__badge.tbc { outline: .25rem dashed #f5b800; outline-offset: .3rem; }
-.sec--ink .tbc, .chero .tbc, .phero .tbc, .tmpl .tbc, .contact .tbc, .designer .tbc, .pmiss .tbc { background: rgba(255,214,0,.28); box-shadow: 0 0 0 .2rem rgba(255,214,0,.28); }
-.no-tbc .tbc { background: none; box-shadow: none; outline: 0; }
+.show-tbc .tbc { background: rgba(255,214,0,.42); box-shadow: 0 0 0 .2rem rgba(255,214,0,.42); border-radius: .4rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; }
+.show-tbc button.tbc, .show-tbc .pcard__badge.tbc { outline: .25rem dashed #f5b800; outline-offset: .3rem; }
+.show-tbc .sec--ink .tbc, .show-tbc .chero .tbc, .show-tbc .phero .tbc, .show-tbc .tmpl .tbc, .show-tbc .contact .tbc, .show-tbc .designer .tbc, .show-tbc .pmiss .tbc { background: rgba(255,214,0,.28); box-shadow: 0 0 0 .2rem rgba(255,214,0,.28); }
 .tbc-key { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-radius: 999px; background: #fff6bf; border: 2px dashed #f5b800; color: #100e1e; font: 600 14px/1.2 "Heebo", sans-serif; box-shadow: 0 10px 30px rgba(16,14,30,.2); }
 .tbc-key button { padding: 6px 12px; border-radius: 999px; background: #100e1e; color: #fff; font: 600 13px/1 "Heebo", sans-serif; }
 
