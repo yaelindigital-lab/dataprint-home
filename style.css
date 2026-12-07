@@ -644,7 +644,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
    Category pages
    ========================================================= */
 .chero { position: relative; z-index: 1; background: var(--ink); min-height: 85rem; padding: 4.4rem var(--px) 14rem 0; display: flex; align-items: center; justify-content: space-between; gap: 8.8rem; overflow: hidden; }
-.chero__copy { flex: 1; min-width: 0; padding-right: var(--px); display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; align-self: flex-start; padding-top: 10rem; }
+.chero__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3.2rem; align-self: flex-start; padding-top: 10rem; }
 .crumbs { display: flex; align-items: center; gap: .8rem; font-size: 1.5rem; line-height: 1.2; color: rgba(245,243,238,.56); margin-bottom: 1.2rem; }
 .crumbs a { transition: color .25s; } .crumbs a:hover { color: var(--mint); }
 .crumbs i { font-style: normal; opacity: .5; }
