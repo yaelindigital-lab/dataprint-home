@@ -43,9 +43,8 @@ ul { list-style: none; }
 /* ---------- headings print letter by letter ---------- */
 .tw[data-r] { opacity: 1; transform: none; transition: none; }
 /* "plate then ink": the heading waits as a faint outline, then ink flows into each word right to left */
-.tw-w { display: inline-block; white-space: nowrap; color: transparent; -webkit-text-stroke: .012em color-mix(in srgb, var(--tc) 30%, transparent);
+.tw-w { display: inline; white-space: nowrap; color: transparent; -webkit-text-stroke: .012em color-mix(in srgb, var(--tc) 30%, transparent);
   background: linear-gradient(to left, var(--tc) 42%, transparent 58%) 0 0 / 240% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
-.hand .tw-w { line-height: 1.2; padding: .25em .15em; margin: -.25em -.15em; vertical-align: baseline; }
 .in .tw-w { animation: tw-ink 1.4s cubic-bezier(.45,0,.2,1) forwards; animation-delay: calc(var(--w) * 110ms + var(--d, 0) * 110ms + 120ms); }
 @keyframes tw-ink {
   to { background-position: 100% 0; -webkit-text-stroke-color: transparent; }
