@@ -314,13 +314,20 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .plate { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--sz, 1)); display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 2.6rem 4.8rem; border-radius: 1.4rem; background: linear-gradient(150deg, var(--p1, #fff), var(--p2, #e7e4dc) 71%); filter: drop-shadow(0 1.4rem 1.5rem rgba(0,0,0,.45)); text-align: center; white-space: nowrap; transition: transform .6s var(--ease), --p1 .45s, --p2 .45s; }
 @property --p1 { syntax: "<color>"; inherits: false; initial-value: #fff; }
 @property --p2 { syntax: "<color>"; inherits: false; initial-value: #e7e4dc; }
-.plate b { --fs: 9rem; font-family: "Yael", cursive; font-weight: 400; font-size: calc(var(--fs) * var(--pf, 1)); line-height: 1.06; color: var(--pt, #14121f); transition: color .45s; }
+.plate b { --fs: 9rem; font-size: calc(var(--fs) * var(--pf, 1)); line-height: 1.06; color: var(--pt, #14121f); transition: color .45s; }
 .plate span { font-size: 1.8rem; line-height: 1.4; color: var(--ps, rgba(20,18,31,.7)); transition: color .45s; }
 .plate.is-swap b { animation: plate-swap .45s var(--ease); }
 @keyframes plate-swap { from { opacity: 0; transform: translateY(.6rem) scale(.96); } }
-.plate[data-font="bold"] b { --pf: .7; font-family: "Discovery", sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
-.plate[data-font="narrow"] b { --pf: .72; font-family: "Heebo", sans-serif; font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
-.plate[data-font="light"] b { --pf: .7; font-family: "Discovery", sans-serif; font-weight: 250; line-height: 1.2; }
+/* sign fonts – all free Google Fonts with Hebrew */
+.plate b, .chip[data-v="hand"] { font-family: "Playpen Sans Hebrew", cursive; }
+.plate[data-font="hand"] b { --pf: .62; font-weight: 600; line-height: 1.25; }
+.plate[data-font="bold"] b, .chip[data-v="bold"] { font-family: "Secular One", sans-serif; }
+.plate[data-font="bold"] b { --pf: .74; font-weight: 400; line-height: 1.2; }
+.plate[data-font="narrow"] b, .chip[data-v="narrow"] { font-family: "Karantina", sans-serif; }
+.plate[data-font="narrow"] b { --pf: 1.05; font-weight: 700; line-height: 1; }
+.plate[data-font="light"] b, .chip[data-v="light"] { font-family: "Bellefair", serif; }
+.plate[data-font="light"] b { --pf: .8; font-weight: 400; line-height: 1.2; }
+.chip[data-v="narrow"] { font-size: 2.2rem; line-height: 1.15; }
 .plate[data-color="mint"] { --p1: #7fdccb; --p2: #4fb9a7; }
 .plate[data-color="wood"] { --p1: #d6b087; --p2: #a97f55; }
 .plate[data-color="wood"] b { --pt: #2b1d12; }
@@ -344,9 +351,9 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .chips { display: flex; gap: .8rem; }
 .chip:not(.is-on):hover { border-color: rgba(245,243,238,.48); }
 .chip { padding: 1rem 1.6rem; border-radius: 999px; border: 1px solid rgba(245,243,238,.12); font-size: 1.8rem; line-height: 1.4; color: var(--paper); white-space: nowrap; transition: background .25s, color .25s; }
-.chip--hand { font-family: "Playpen Sans Hebrew", cursive; font-size: 1.5rem; line-height: 1.2; padding-block: 1.25rem; }
+.chip--hand { font-size: 1.5rem; line-height: 1.2; padding-block: 1.25rem; }
 .chip.is-on { background: var(--paper); color: var(--night); border-color: var(--paper); }
-.chips[data-group="font"] .chip.is-on { font-weight: 700; line-height: 1.1; padding-block: 1.2rem; }
+.chips[data-group="font"] .chip { font-weight: 400; height: 4.6rem; display: inline-flex; align-items: center; padding-block: 0; }
 .designer__foot { display: flex; justify-content: space-between; align-items: center; padding-top: 1.8rem; border-top: 1px solid rgba(245,243,238,.12); }
 .designer__price { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
 .designer__price > span { font-family: "Heebo", sans-serif; font-weight: 500; font-size: 1.3rem; line-height: 1.2; color: rgba(245,243,238,.48); }
