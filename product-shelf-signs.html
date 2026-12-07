@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Heebo:wght@400;500;700&family=Playpen+Sans+Hebrew:wght@400;600&family=Secular+One&family=Karantina:wght@700&family=Bellefair&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="page-product">
 
@@ -63,7 +63,7 @@
       </nav>
     </div>
     <div class="hdr__actions">
-      <a class="btn btn--line" href="index.html#steps">העלאת קובץ<img src="assets/d0f66.svg" alt="" width="20" height="20"></a>
+      <a class="btn btn--line" href="index.html#steps" data-upload aria-haspopup="dialog">העלאת קובץ<img src="assets/d0f66.svg" alt="" width="20" height="20"></a>
       <a class="btn btn--grad-s" href="#contact" data-contact aria-haspopup="dialog">יצירת קשר</a>
       <a class="hdr__cart" href="index.html#shop" aria-label="סל קניות"><img src="assets/ce17f.svg" alt="" width="20" height="20"></a>
       <button class="hdr__burger" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -98,7 +98,7 @@
       <div class="pcta" data-r style="--d:4">
         <a class="btn btn--grad btn--wa-grad" href="https://wa.me/97235703020?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F/%D7%AA%20%D7%91%D7%A9%D7%9C%D7%98%D7%99%20%D7%9E%D7%93%D7%A3" target="_blank" rel="noopener"><img src="assets/products/wa.svg" alt="" width="22" height="22">לקבלת הצעת מחיר בוואטסאפ</a>
         <p class="pcta__note">נפתחת הודעה מוכנה: <span>"היי, אני מתעניין/ת בשלטי מדף"</span></p>
-        <a class="btn btn--ghost btn--upload" href="index.html#steps">העלאת קובץ למוצר הזה<img src="assets/d0f66.svg" alt="" width="20" height="20"></a>
+        <a class="btn btn--ghost btn--upload" href="index.html#steps" data-upload data-product="שלטי מדף" aria-haspopup="dialog">העלאת קובץ למוצר הזה<img src="assets/d0f66.svg" alt="" width="20" height="20"></a>
       </div>
     </div>
   </div>
@@ -249,7 +249,7 @@
       <div class="cmyk" dir="ltr"><i style="background:#00aeef"></i><i style="background:#ec008c"></i><i style="background:#ffe100"></i><i style="background:#2c2a3b"></i><i style="background:#7fd6f7"></i><i style="background:#f57fc5"></i><i style="background:#fff080"></i><i style="background:#5cc9b7"></i></div>
     </div>
     <nav class="ftr__col" aria-label="מוצרים"><h4>מוצרים</h4><a href="category-printing-products.html">מוצרי דפוס</a><a href="category-display-stands.html">מתקני פרסום ותצוגה</a><a href="category-branded-stickers.html">מדבקות ממותגות</a><a href="category-large-format.html">שילוט והדפסות ענק</a><a href="category-branded-packaging.html">אריזות ממותגות</a><a href="category-branded-products.html">מוצרים ממותגים</a></nav>
-    <nav class="ftr__col" aria-label="שירותים"><h4>שירותים</h4><a href="index.html#graphics">מחלקת גרפיקה</a><a href="index.html#shop">רכישת שילוט לדלתות</a><a href="index.html#steps">העלאת קבצים</a></nav>
+    <nav class="ftr__col" aria-label="שירותים"><h4>שירותים</h4><a href="index.html#graphics">מחלקת גרפיקה</a><a href="index.html#shop">רכישת שילוט לדלתות</a><a href="index.html#steps" data-upload aria-haspopup="dialog">העלאת קבצים</a></nav>
     <nav class="ftr__col" aria-label="מידע"><h4>מידע</h4><a href="index.html#steps">הכנת קבצים לדפוס</a><a href="#">שאלות נפוצות</a><a href="index.html#blog">בלוג</a><a href="index.html#service">המלצות</a></nav>
     <div class="ftr__col"><h4>צור קשר</h4><span>רבי ישמעאל 9, בני ברק</span><a href="tel:035703020">03-5703020</a><span>א׳–ה׳ 9:30–18:00</span><a href="https://wa.me/97235703020">וואטסאפ ←</a></div>
   </div>
@@ -275,11 +275,55 @@
   </div>
 </dialog>
 
+<!-- File upload: posts to FormSubmit, which emails the file as an attachment. Receiver = the address in the form action (testing: the developer's inbox; switch to info@dataprint.co.il for launch). -->
+<dialog class="contact upl" id="upload-dialog" aria-labelledby="upload-title">
+  <div class="contact__box upl__box">
+    <button class="contact__x" type="button" aria-label="סגירה" data-close>✕</button>
+    <form class="upl__form" action="https://formsubmit.co/yaelin.digital@gmail.com" method="POST" enctype="multipart/form-data" target="upload-sink" novalidate>
+      <h2 class="contact__title" id="upload-title">העלאת קובץ <span class="hand">לדפוס.</span></h2>
+      <p class="contact__lead"><span class="tbc">שלחו את הקובץ, ונבדוק אותו בחינם לפני ההדפסה. נחזור אליכם עם אישור והצעת מחיר.</span></p>
+      <input type="hidden" name="_subject" value="קובץ חדש לדפוס מהאתר">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="upl__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="עמוד" class="js-upl-page">
+
+      <label class="upl__drop" for="upl-file">
+        <input type="file" id="upl-file" name="attachment" accept=".pdf,.ai,.eps,.psd,.tif,.tiff,.jpg,.jpeg,.png,.svg" required>
+        <span class="upl__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b class="js-upl-name">גררו לכאן קובץ או לחצו לבחירה</b>
+        <small>עד 10MB · <span dir="ltr">PDF, AI, EPS, PSD, TIFF, JPG, PNG, SVG</span></small>
+      </label>
+      <p class="upl__err" role="alert" hidden></p>
+
+      <div class="upl__row">
+        <label class="upl__f"><span>שם מלא *</span><input type="text" name="שם" autocomplete="name" required></label>
+        <label class="upl__f"><span>טלפון *</span><input type="tel" name="טלפון" autocomplete="tel" dir="ltr" required pattern="[0-9+\-\s]{9,15}"></label>
+      </div>
+      <div class="upl__row">
+        <label class="upl__f"><span>מייל</span><input type="email" name="email" autocomplete="email" dir="ltr"></label>
+        <label class="upl__f"><span>מוצר</span><input type="text" name="מוצר" class="js-upl-product" placeholder="למשל: רולאפ 85×200"></label>
+      </div>
+      <label class="upl__f"><span>הערות (כמות, מידות, תאריך)</span><textarea name="הערות" rows="2"></textarea></label>
+
+      <button class="btn btn--grad upl__send" type="submit">שליחת הקובץ<span class="btn__arrow btn__arrow--dark"><img src="assets/3e6df.svg" alt="" width="16" height="16"></span></button>
+      <small class="upl__note">קובץ גדול מ־10MB? <a href="https://wa.me/97235703020" target="_blank" rel="noopener">שלחו בוואטסאפ</a> או בקישור WeTransfer.</small>
+    </form>
+    <div class="upl__done" hidden>
+      <span class="upl__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="contact__title">הקובץ <span class="hand">התקבל.</span></h2>
+      <p class="contact__lead"><span class="tbc">תודה! נבדוק את הקובץ ונחזור אליכם בהקדם, בדרך כלל עוד היום.</span></p>
+      <button class="btn btn--outline btn--on-dark" type="button" data-close>סגירה</button>
+    </div>
+  </div>
+  <iframe name="upload-sink" class="upl__sink" title="שליחת קובץ" tabindex="-1" aria-hidden="true"></iframe>
+</dialog>
+
 <dialog class="video-dlg" id="video-dialog" aria-label="סרטון: העשייה שלנו">
   <button class="video-dlg__x" type="button" aria-label="סגירת הסרטון" data-close>✕</button>
   <div class="video-dlg__frame"></div>
 </dialog>
 
-<script src="main.js?v=15" defer></script>
+<script src="main.js?v=16" defer></script>
 </body>
 </html>

@@ -57,6 +57,80 @@
     dlg.querySelectorAll('.contact__opt').forEach(a => a.addEventListener('click', () => dlg.close()));
   }
 
+  // File upload: validate format/size on the client, post to FormSubmit through a hidden iframe, show a thank-you
+  const up = document.getElementById('upload-dialog');
+  if (up && up.showModal) {
+    const form = up.querySelector('.upl__form');
+    const done = up.querySelector('.upl__done');
+    const drop = up.querySelector('.upl__drop');
+    const file = up.querySelector('#upl-file');
+    const nameEl = up.querySelector('.js-upl-name');
+    const err = up.querySelector('.upl__err');
+    const send = up.querySelector('.upl__send');
+    const sink = up.querySelector('.upl__sink');
+    const OK = ['pdf', 'ai', 'eps', 'psd', 'tif', 'tiff', 'jpg', 'jpeg', 'png', 'svg'];
+    const MAX = 10 * 1024 * 1024;
+    const pick = 'גררו לכאן קובץ או לחצו לבחירה';
+    let sending = false, guard;
+    const fail = msg => { err.textContent = msg; err.hidden = !msg; };
+    const checkFile = () => {
+      const f = file.files[0];
+      drop.classList.remove('is-ok', 'is-bad');
+      if (!f) { nameEl.textContent = pick; return 'בחרו קובץ לשליחה.'; }
+      nameEl.textContent = f.name;
+      const ext = f.name.split('.').pop().toLowerCase();
+      let msg = '';
+      if (!OK.includes(ext)) msg = `הפורמט ‎.${ext} לא מתאים לדפוס. אפשר לשלוח PDF, AI, EPS, PSD, TIFF, JPG, PNG או SVG.`;
+      else if (f.size > MAX) msg = `הקובץ שוקל ${(f.size / 1048576).toFixed(1)}MB, והמקסימום כאן הוא 10MB. קבצים גדולים שלחו בוואטסאפ או ב־WeTransfer.`;
+      drop.classList.add(msg ? 'is-bad' : 'is-ok');
+      return msg;
+    };
+    const reset = () => {
+      form.reset(); form.hidden = false; done.hidden = true; fail('');
+      drop.classList.remove('is-ok', 'is-bad'); nameEl.textContent = pick;
+      send.disabled = false; send.classList.remove('is-busy');
+      form.querySelectorAll('.is-bad').forEach(i => i.classList.remove('is-bad'));
+    };
+    document.querySelectorAll('[data-upload]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      if (!done.hidden) reset();
+      form.querySelector('.js-upl-product').value = a.dataset.product || form.querySelector('.js-upl-product').value;
+      form.querySelector('.js-upl-page').value = location.href;
+      up.showModal();
+    }));
+    up.addEventListener('click', e => { if (e.target === up || e.target.closest('[data-close]')) up.close(); });
+    file.addEventListener('change', () => fail(checkFile()));
+    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, () => drop.classList.add('is-over')));
+    ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+    form.addEventListener('submit', e => {
+      const fileMsg = checkFile();
+      let bad = null;
+      form.querySelectorAll('input[required]:not([type=file])').forEach(i => {
+        const no = !i.checkValidity(); i.classList.toggle('is-bad', no); if (no && !bad) bad = i;
+      });
+      const mail = form.querySelector('[type=email]');
+      if (!mail.checkValidity()) { mail.classList.add('is-bad'); bad = bad || mail; }
+      if (fileMsg || bad) {
+        e.preventDefault();
+        fail(fileMsg || 'מלאו שם וטלפון תקינים כדי שנוכל לחזור אליכם.');
+        (fileMsg ? drop : bad).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (bad && !fileMsg) bad.focus();
+        return;
+      }
+      form.querySelector('[name=_subject]').value = `קובץ חדש לדפוס: ${form.querySelector('.js-upl-product').value || 'ללא מוצר'} · ${form.querySelector('[name=שם]').value}`;
+      fail(''); sending = true; send.disabled = true; send.classList.add('is-busy');
+      send.firstChild.textContent = 'שולחים…';
+      clearTimeout(guard);
+      guard = setTimeout(() => { if (sending) { sending = false; send.disabled = false; send.classList.remove('is-busy'); send.firstChild.textContent = 'שליחת הקובץ'; fail('השליחה לוקחת יותר מדי זמן. נסו שוב, או שלחו את הקובץ בוואטסאפ.'); } }, 90000);
+    });
+    sink.addEventListener('load', () => {
+      if (!sending) return;
+      sending = false; clearTimeout(guard);
+      send.firstChild.textContent = 'שליחת הקובץ';
+      form.hidden = true; done.hidden = false;
+    });
+  }
+
   // Swatch fan: open on load, then lift one swatch at a time until the visitor interacts
   const fan = document.getElementById('fan');
   if (fan) {
