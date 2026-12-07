@@ -18,6 +18,7 @@
           word.className = 'tw-w';
           word.textContent = part;
           word.style.setProperty('--w', i++);
+          word.style.setProperty('--tc', getComputedStyle(n.parentElement).color);
           frag.append(word);
         });
         n.replaceWith(frag);

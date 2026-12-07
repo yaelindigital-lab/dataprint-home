@@ -42,12 +42,13 @@ ul { list-style: none; }
 
 /* ---------- headings print letter by letter ---------- */
 .tw[data-r] { opacity: 1; transform: none; transition: none; }
-/* each word is uncovered right to left (reading direction), one after another */
-.tw-w { display: inline-block; white-space: nowrap; clip-path: inset(-1em -.3em -1em 110%); }
-.in .tw-w { clip-path: none; animation: tw-wipe 1.1s cubic-bezier(.65,0,.25,1) backwards; animation-delay: calc(var(--w) * 120ms + var(--d, 0) * 110ms + 100ms); }
-@keyframes tw-wipe {
-  from { clip-path: inset(-1em -.3em -1em 110%); }
-  to { clip-path: inset(-1em -.3em -1em -.3em); }
+/* "plate then ink": the heading waits as a faint outline, then ink flows into each word right to left */
+.tw-w { display: inline-block; white-space: nowrap; color: transparent; -webkit-text-stroke: .012em color-mix(in srgb, var(--tc) 30%, transparent);
+  background: linear-gradient(to left, var(--tc) 42%, transparent 58%) 0 0 / 240% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+.hand .tw-w { line-height: 1.2; padding: .25em .15em; margin: -.25em -.15em; vertical-align: baseline; }
+.in .tw-w { animation: tw-ink 1.4s cubic-bezier(.45,0,.2,1) forwards; animation-delay: calc(var(--w) * 110ms + var(--d, 0) * 110ms + 120ms); }
+@keyframes tw-ink {
+  to { background-position: 100% 0; -webkit-text-stroke-color: transparent; }
 }
 
 /* ---------- contact chooser ---------- */
@@ -1008,7 +1009,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-r] { opacity: 1; transform: none; transition: none; }
-  .tw-w { clip-path: none; animation: none; }
+  .tw-w { color: var(--tc); background: none; -webkit-text-stroke: 0; animation: none; }
   .sw { transition: none; }
   .clients__track, .marquee__track { animation: none; }
   .video-btn, .video-btn__play img, .video-btn__play::before, .video-btn__play::after { animation: none; }
