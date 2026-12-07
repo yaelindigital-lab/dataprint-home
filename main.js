@@ -4,7 +4,7 @@
 
   // Headings: split into letters so they "print" one by one when revealed
   if (!reduce) {
-    document.querySelectorAll('.hero__title, .chero__title, .h2, .final__title').forEach(h => {
+    document.querySelectorAll('.hero__title, .chero__title, .phero__title, .h2, .final__title').forEach(h => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -98,6 +98,51 @@
   });
   document.querySelectorAll('.hdr__nav a').forEach(a => a.addEventListener('click', () => {
     hdr.classList.remove('is-open'); burger?.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Mega menu: opens on hover (with a short grace period) or keyboard focus, desktop only
+  const megaItem = document.querySelector('.hdr__item--mega');
+  if (megaItem && hdr) {
+    const trigger = megaItem.querySelector('.hdr__trigger');
+    const desk = matchMedia('(min-width: 1025px)');
+    let timer;
+    const setMega = on => {
+      clearTimeout(timer);
+      hdr.classList.toggle('is-mega', on);
+      trigger.setAttribute('aria-expanded', on);
+    };
+    megaItem.addEventListener('mouseenter', () => { if (desk.matches) { clearTimeout(timer); timer = setTimeout(() => setMega(true), 60); } });
+    megaItem.addEventListener('mouseleave', () => { clearTimeout(timer); timer = setTimeout(() => setMega(false), 220); });
+    megaItem.addEventListener('focusin', () => desk.matches && setMega(true));
+    megaItem.addEventListener('focusout', e => { if (!megaItem.contains(e.relatedTarget)) setMega(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('is-mega')) { setMega(false); trigger.focus(); } });
+    megaItem.querySelectorAll('.mega a').forEach(a => a.addEventListener('click', () => setMega(false)));
+  }
+
+  // Product page: tabs (arrow keys move between them) and gallery thumbnails
+  const tabs = [...document.querySelectorAll('.ptabs__bar [role="tab"]')];
+  const pick = tab => tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowLeft: 1, ArrowRight: -1 }[e.key];  // RTL: left = next
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      pick(next); next.focus();
+    });
+  });
+  const galImg = document.querySelector('.pgal__img');
+  document.querySelectorAll('.pgal__th').forEach((th, i, all) => th.addEventListener('click', () => {
+    all.forEach(x => x.classList.toggle('is-on', x === th));
+    galImg.src = th.dataset.src;
+    galImg.classList.remove('is-swap'); void galImg.offsetWidth; galImg.classList.add('is-swap');
+    const n = document.querySelector('.pgal__count b'); if (n) n.textContent = i + 1;
   }));
 
   // Count-up for numbers ("98%", "4.9", "9/10")
