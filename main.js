@@ -4,7 +4,7 @@
 
   // Headings: split into words that are revealed one after another, right to left like a brush stroke
   if (!reduce) {
-    document.querySelectorAll('.hero__title, .chero__title, .phero__title, .h2, .final__title').forEach(h => {
+    document.querySelectorAll('.hero__title, .chero__title, .phero__title, .ihero__title, .h2, .final__title').forEach(h => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -52,24 +52,25 @@
     dlg.querySelectorAll('.contact__opt').forEach(a => a.addEventListener('click', () => dlg.close()));
   }
 
-  // File upload: validate format/size on the client, post to FormSubmit through a hidden iframe, show a thank-you
-  const up = document.getElementById('upload-dialog');
-  if (up && up.showModal) {
-    const form = up.querySelector('.upl__form');
-    const done = up.querySelector('.upl__done');
-    const drop = up.querySelector('.upl__drop');
-    const file = up.querySelector('#upl-file');
-    const nameEl = up.querySelector('.js-upl-name');
-    const err = up.querySelector('.upl__err');
-    const send = up.querySelector('.upl__send');
-    const OK = ['pdf', 'ai', 'eps', 'psd', 'tif', 'tiff', 'jpg', 'jpeg', 'png', 'svg'];
-    const MAX = 10 * 1024 * 1024;
-    const pick = 'גררו לכאן קובץ או לחצו לבחירה';
+  // Forms that send to FormSubmit (upload dialog, upload page, contact page): validate, post as AJAX, show a thank-you
+  const OK = ['pdf', 'ai', 'eps', 'psd', 'tif', 'tiff', 'jpg', 'jpeg', 'png', 'svg'];
+  const MAX = 10 * 1024 * 1024;
+  const PICK = 'גררו לכאן קובץ או לחצו לבחירה';
+  const bindSend = box => {
+    const form = box.querySelector('form');
+    const done = box.querySelector('.upl__done');
+    const drop = box.querySelector('.upl__drop');
+    const file = box.querySelector('input[type=file]');
+    const nameEl = box.querySelector('.js-upl-name');
+    const err = box.querySelector('.upl__err');
+    const send = box.querySelector('[type=submit]');
+    const label = send.firstChild.textContent;
     const fail = msg => { err.textContent = msg; err.hidden = !msg; };
     const checkFile = () => {
+      if (!file) return '';
       const f = file.files[0];
       drop.classList.remove('is-ok', 'is-bad');
-      if (!f) { nameEl.textContent = pick; return 'בחרו קובץ לשליחה.'; }
+      if (!f) { nameEl.textContent = PICK; return 'בחרו קובץ לשליחה.'; }
       nameEl.textContent = f.name;
       const ext = f.name.split('.').pop().toLowerCase();
       let msg = '';
@@ -80,41 +81,35 @@
     };
     const reset = () => {
       form.reset(); form.hidden = false; done.hidden = true; fail('');
-      drop.classList.remove('is-ok', 'is-bad'); nameEl.textContent = pick;
+      if (drop) { drop.classList.remove('is-ok', 'is-bad'); nameEl.textContent = PICK; }
       send.disabled = false; send.classList.remove('is-busy');
       form.querySelectorAll('.is-bad').forEach(i => i.classList.remove('is-bad'));
     };
-    document.querySelectorAll('[data-upload]').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      if (!done.hidden) reset();
-      form.querySelector('.js-upl-product').value = a.dataset.product || form.querySelector('.js-upl-product').value;
-      form.querySelector('.js-upl-page').value = location.href;
-      up.showModal();
-    }));
-    up.addEventListener('click', e => { if (e.target === up || e.target.closest('[data-close]')) up.close(); });
-    file.addEventListener('change', () => fail(checkFile()));
-    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, () => drop.classList.add('is-over')));
-    ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+    if (file) {
+      file.addEventListener('change', () => fail(checkFile()));
+      ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, () => drop.classList.add('is-over')));
+      ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+    }
+    box.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', reset));
     form.addEventListener('submit', e => {
+      e.preventDefault();
       const fileMsg = checkFile();
       let bad = null;
-      form.querySelectorAll('input[required]:not([type=file])').forEach(i => {
+      form.querySelectorAll('input[required]:not([type=file]), textarea[required], input[type=email]').forEach(i => {
         const no = !i.checkValidity(); i.classList.toggle('is-bad', no); if (no && !bad) bad = i;
       });
-      const mail = form.querySelector('[type=email]');
-      if (!mail.checkValidity()) { mail.classList.add('is-bad'); bad = bad || mail; }
       if (fileMsg || bad) {
-        e.preventDefault();
         fail(fileMsg || 'מלאו שם וטלפון תקינים כדי שנוכל לחזור אליכם.');
         (fileMsg ? drop : bad).scrollIntoView({ block: 'center', behavior: 'smooth' });
         if (bad && !fileMsg) bad.focus();
         return;
       }
-      form.querySelector('[name=_subject]').value = `קובץ חדש לדפוס: ${form.querySelector('.js-upl-product').value || 'ללא מוצר'} · ${form.querySelector('[name=שם]').value}`;
-      e.preventDefault();
+      const subj = form.querySelector('[name=_subject]');
+      const prod = form.querySelector('.js-upl-product');
+      if (subj) subj.value = `${form.dataset.subject || 'פנייה מהאתר'}: ${prod && prod.value ? prod.value + ' · ' : ''}${form.querySelector('[name=שם]').value}`;
+      const page = form.querySelector('.js-upl-page'); if (page) page.value = location.href;
       fail(''); send.disabled = true; send.classList.add('is-busy');
       send.firstChild.textContent = 'שולחים…';
-      const stop = () => { send.disabled = false; send.classList.remove('is-busy'); send.firstChild.textContent = 'שליחת הקובץ'; };
       const ctrl = new AbortController();
       const guard = setTimeout(() => ctrl.abort(), 90000);
       // FormSubmit's AJAX endpoint answers with JSON, so a failure is reported instead of a silent hang
@@ -124,9 +119,67 @@
           if (!ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
           form.hidden = true; done.hidden = false;
         })
-        .catch(() => fail('השליחה לא הצליחה כרגע. נסו שוב בעוד כמה דקות, או שלחו את הקובץ בוואטסאפ.'))
-        .finally(() => { clearTimeout(guard); stop(); });
+        .catch(() => fail('השליחה לא הצליחה כרגע. נסו שוב בעוד כמה דקות, או פנו אלינו בוואטסאפ.'))
+        .finally(() => { clearTimeout(guard); send.disabled = false; send.classList.remove('is-busy'); send.firstChild.textContent = label; });
     });
+    return reset;
+  };
+  document.querySelectorAll('[data-send]').forEach(bindSend);
+  const up = document.getElementById('upload-dialog');
+  if (up && up.showModal) {
+    const reset = bindSend(up.querySelector('.upl__box'));
+    const done = up.querySelector('.upl__done');
+    const prod = up.querySelector('.js-upl-product');
+    document.querySelectorAll('[data-upload]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      if (!done.hidden) reset();
+      if (a.dataset.product) prod.value = a.dataset.product;
+      up.showModal();
+    }));
+    up.addEventListener('click', e => { if (e.target === up || e.target.closest('[data-close]')) up.close(); });
+  }
+
+  // Generic filter chips: <div class="chips-filter" data-target=".selector"> with buttons[data-filter]
+  document.querySelectorAll('.chips-filter').forEach(bar => bar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('is-on')) return;
+    bar.querySelectorAll('button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const f = b.dataset.filter;
+    document.querySelectorAll(bar.dataset.target).forEach((c, i) => {
+      const show = f === '*' || (c.dataset.tag || '').split('|').includes(f);
+      c.classList.toggle('is-hidden', !show);
+      c.classList.remove('is-pop');
+      if (show) { c.classList.add('in'); void c.offsetWidth; c.style.animationDelay = (i % 3) * 60 + 'ms'; c.classList.add('is-pop'); }
+    });
+  }));
+
+  // FAQ page: live search and topic links
+  const faqSearch = document.querySelector('.faqx__search input');
+  if (faqSearch) {
+    const items = [...document.querySelectorAll('.faqx__group .faq__item')];
+    const empty = document.querySelector('.faqx__empty');
+    faqSearch.addEventListener('input', () => {
+      const q = faqSearch.value.trim();
+      let any = false;
+      items.forEach(it => { const hit = !q || it.textContent.includes(q); it.hidden = !hit; if (hit) any = true; if (q && hit) it.open = true; });
+      document.querySelectorAll('.faqx__group').forEach(g => { g.hidden = ![...g.querySelectorAll('.faq__item')].some(i => !i.hidden); });
+      empty.hidden = any;
+    });
+  }
+  const topics = document.querySelectorAll('.faqx__topics a');
+  if (topics.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) topics.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.faqx__group').forEach(g => io.observe(g));
+  }
+
+  // Article: highlight the current section in the table of contents
+  const toc = document.querySelectorAll('.toc a');
+  if (toc.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) toc.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.art__body h2[id]').forEach(h => io.observe(h));
   }
 
   // Swatch fan: open on load, then lift one swatch at a time until the visitor interacts
