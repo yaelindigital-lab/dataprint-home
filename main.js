@@ -4,7 +4,7 @@
 
   // Headings: split into letters so they "print" one by one when revealed
   if (!reduce) {
-    document.querySelectorAll('.hero__title, .h2, .final__title').forEach(h => {
+    document.querySelectorAll('.hero__title, .chero__title, .h2, .final__title').forEach(h => {
       const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -147,6 +147,28 @@
       if (key === 'size' && price) countTo(price, +opt.dataset.price, 0, +price.textContent, 500);
     });
   });
+
+  // Category pages: product filters
+  document.querySelectorAll('.pfilters').forEach(bar => bar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('is-on')) return;
+    bar.querySelectorAll('button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const f = b.dataset.filter;
+    document.querySelectorAll('.pgrid .pcard').forEach((c, i) => {
+      const show = f === '*' || c.dataset.tag === f;
+      c.classList.toggle('is-hidden', !show);
+      c.classList.remove('is-pop');
+      if (show) { c.classList.add('in'); void c.offsetWidth; c.style.animationDelay = (i % 3) * 60 + 'ms'; c.classList.add('is-pop'); }
+    });
+  }));
+
+  // Category pages: "read more" in the SEO block
+  document.querySelectorAll('.seo__btn').forEach(btn => btn.addEventListener('click', () => {
+    const more = btn.parentElement.querySelector('.seo__more');
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    more.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    btn.firstChild.textContent = open ? 'הצגת פחות ' : 'קראו עוד ';
+  }));
 
   // Works filters (visual state only)
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
