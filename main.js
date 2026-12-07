@@ -67,11 +67,9 @@
     const nameEl = up.querySelector('.js-upl-name');
     const err = up.querySelector('.upl__err');
     const send = up.querySelector('.upl__send');
-    const sink = up.querySelector('.upl__sink');
     const OK = ['pdf', 'ai', 'eps', 'psd', 'tif', 'tiff', 'jpg', 'jpeg', 'png', 'svg'];
     const MAX = 10 * 1024 * 1024;
     const pick = 'גררו לכאן קובץ או לחצו לבחירה';
-    let sending = false, guard;
     const fail = msg => { err.textContent = msg; err.hidden = !msg; };
     const checkFile = () => {
       const f = file.files[0];
@@ -118,16 +116,21 @@
         return;
       }
       form.querySelector('[name=_subject]').value = `קובץ חדש לדפוס: ${form.querySelector('.js-upl-product').value || 'ללא מוצר'} · ${form.querySelector('[name=שם]').value}`;
-      fail(''); sending = true; send.disabled = true; send.classList.add('is-busy');
+      e.preventDefault();
+      fail(''); send.disabled = true; send.classList.add('is-busy');
       send.firstChild.textContent = 'שולחים…';
-      clearTimeout(guard);
-      guard = setTimeout(() => { if (sending) { sending = false; send.disabled = false; send.classList.remove('is-busy'); send.firstChild.textContent = 'שליחת הקובץ'; fail('השליחה לוקחת יותר מדי זמן. נסו שוב, או שלחו את הקובץ בוואטסאפ.'); } }, 90000);
-    });
-    sink.addEventListener('load', () => {
-      if (!sending) return;
-      sending = false; clearTimeout(guard);
-      send.firstChild.textContent = 'שליחת הקובץ';
-      form.hidden = true; done.hidden = false;
+      const stop = () => { send.disabled = false; send.classList.remove('is-busy'); send.firstChild.textContent = 'שליחת הקובץ'; };
+      const ctrl = new AbortController();
+      const guard = setTimeout(() => ctrl.abort(), 90000);
+      // FormSubmit's AJAX endpoint answers with JSON, so a failure is reported instead of a silent hang
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: ctrl.signal })
+        .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+        .then(({ ok, j }) => {
+          if (!ok || String(j.success) === 'false') throw new Error(j.message || 'send failed');
+          form.hidden = true; done.hidden = false;
+        })
+        .catch(() => fail('השליחה לא הצליחה כרגע. נסו שוב בעוד כמה דקות, או שלחו את הקובץ בוואטסאפ.'))
+        .finally(() => { clearTimeout(guard); stop(); });
     });
   }
 

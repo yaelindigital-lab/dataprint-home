@@ -962,7 +962,8 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .upl__form, .upl__done { display: flex; flex-direction: column; gap: 14px; }
 .upl__form .contact__title, .upl__done .contact__title { margin-bottom: 4px; }
 .upl__form .contact__lead { margin-bottom: 6px; }
-.upl__hp, .upl__sink { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; left: -9999px; }
+.upl__form[hidden], .upl__done[hidden], .upl__err[hidden] { display: none; }
+.upl__hp { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; left: -9999px; }
 .upl__drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 20px; border-radius: 20px; border: 2px dashed rgba(245,243,238,.22); background: rgba(245,243,238,.03); text-align: center; cursor: pointer; transition: border-color .3s, background .3s; }
 .upl__drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .upl__drop:hover, .upl__drop.is-over, .upl__drop:focus-within { border-color: var(--mint); background: rgba(92,201,183,.08); }
