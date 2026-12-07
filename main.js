@@ -170,6 +170,20 @@
     btn.firstChild.textContent = open ? 'הצגת פחות ' : 'קראו עוד ';
   }));
 
+  // Review markers: yellow = content added by the developer, awaiting approval
+  const tbc = document.querySelectorAll('.tbc').length;
+  if (tbc) {
+    const key = document.createElement('div');
+    key.className = 'tbc-key';
+    key.innerHTML = `<span>מסומן בצהוב: תוכן שהוספתי, לאישור (${tbc})</span><button type="button">הסתרה</button>`;
+    const btn = key.querySelector('button');
+    const set = off => { document.documentElement.classList.toggle('no-tbc', off); btn.textContent = off ? 'הצגה' : 'הסתרה'; try { localStorage.setItem('tbc-off', off ? '1' : ''); } catch (e) {} };
+    btn.addEventListener('click', () => set(!document.documentElement.classList.contains('no-tbc')));
+    let off = false; try { off = localStorage.getItem('tbc-off') === '1'; } catch (e) {}
+    set(off);
+    document.body.append(key);
+  }
+
   // Works filters (visual state only)
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
     const on = !b.classList.contains('is-on');
