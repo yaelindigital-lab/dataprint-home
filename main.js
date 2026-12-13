@@ -357,4 +357,17 @@
     b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('is-on'));
     b.classList.toggle('is-on', on);
   }));
+
+  // File-prep: spine width calculator (soft perfect binding) – formula from Data Print's print-file guide
+  document.querySelectorAll('[data-spine]').forEach(box => {
+    const f = box.querySelector('form'), num = n => +String(n).replace(',', '.') || 0;
+    const fmt = n => (Math.round(n * 10) / 10).toLocaleString('he-IL', { maximumFractionDigits: 1 });
+    const calc = () => {
+      const pages = num(f.pages.value), um = num(f.paper.value), w = num(f.w.value), h = num(f.h.value);
+      const spine = pages / 2 * um / 1000 + 0.5;
+      box.querySelector('[data-out="spine"]').textContent = pages ? `${fmt(spine)} מ"מ` : '–';
+      box.querySelector('[data-out="cover"]').textContent = pages && w && h ? `${fmt(2 * w + spine + 6)} × ${fmt(h + 6)} מ"מ` : '–';
+    };
+    f.addEventListener('input', calc); calc();
+  });
 })();
