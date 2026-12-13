@@ -915,6 +915,9 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .tmpl__key li { display: flex; align-items: center; gap: 1rem; }
 .k { flex: none; width: 2.4rem; height: 1.6rem; border-radius: .2rem; }
 .k--bleed { border: .2rem dashed var(--pink); }
+.tmpl__sheet--final { border: .2rem solid var(--paper); }
+.tmpl__sheet--final .tmpl__cut { display: none; }
+.k--final { border: .2rem solid var(--paper); }
 .k--cut { border: .2rem solid var(--paper); }
 .k--safe { border: .2rem dashed var(--mint); }
 .k--stand { background: repeating-linear-gradient(-45deg, rgba(255,210,63,.7) 0 .3rem, transparent .3rem .6rem); }
