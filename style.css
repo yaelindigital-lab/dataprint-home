@@ -1378,6 +1378,15 @@ article.post--x .post__img img { filter: saturate(.85); }
 }
 @media (max-width: 767px) { .fpc { padding: 22px 20px; } .spine__form { grid-template-columns: 1fr; gap: 14px; } .spine__res { flex-direction: column; align-items: flex-start; gap: 4px; } }
 
+
+/* ---------- imported articles ---------- */
+.ihero__title--art { font-size: 6.4rem; line-height: 1.12; max-width: 110rem; }
+.art__gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 4.8rem !important; }
+.art__gal img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2rem; }
+.art__body h3 { scroll-margin-top: 12rem; margin-top: 4rem; font-size: 2.8rem; line-height: 1.25; font-weight: 700; color: var(--night); }
+@media (max-width: 1024px) { .ihero__title--art { font-size: 40px; } .art__gal { gap: 10px; } .art__gal img { border-radius: 14px; } .art__body h3 { font-size: 22px; } }
+@media (max-width: 767px) { .ihero__title--art { font-size: 30px; } }
+
 /* ---------- shop flow (door-sign designer, cart, checkout, thank-you) ---------- */
 .plate[data-font="classic"] b, .ff-classic { font-family: "Frank Ruhl Libre", "Bellefair", serif; }
 .plate[data-font="classic"] b { --pf: .72; font-weight: 700; line-height: 1.15; }
