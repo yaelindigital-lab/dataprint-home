@@ -467,7 +467,16 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .ftr__col h4 { font-size: 1.6rem; line-height: 1.2; font-weight: 500; color: var(--mint); }
 .ftr__col a, .ftr__col span { font-size: var(--body); line-height: 1.45; color: #f6f6f6; }
 .ftr__col a:hover { color: var(--mint); }
-.ftr__bottom { margin-top: 8.8rem; padding-top: 3.2rem; border-top: 1px solid rgba(245,243,238,.12); display: flex; justify-content: space-between; font-family: "Heebo", sans-serif; font-size: 1.3rem; line-height: 1.35; color: rgba(245,243,238,.48); }
+.ftr__bottom a { color: rgba(245,243,238,.78); text-decoration: underline; text-decoration-color: rgba(245,243,238,.3); text-underline-offset: .3em; transition: color .2s; }
+.ftr__bottom a:hover { color: var(--mint); text-decoration-color: currentColor; }
+.social { display: flex; flex-direction: column; gap: 1.2rem; margin-top: .8rem; }
+.social__label { font-size: 1.6rem; font-weight: 500; color: var(--mint); }
+.social__row { display: flex; gap: 1.2rem; }
+.social a { width: 5.2rem; height: 5.2rem; border-radius: 999px; display: grid; place-items: center; color: var(--paper); background: rgba(245,243,238,.08); border: 1px solid rgba(245,243,238,.16); transition: background .25s, color .25s, transform .25s; }
+.social a:hover, .social a:focus-visible { background: var(--mint); color: var(--night); transform: translateY(-.3rem); }
+.social svg { width: 2.4rem; height: 2.4rem; }
+@media (max-width: 1024px) { .social a { width: 48px; height: 48px; } .social svg { width: 22px; height: 22px; } .social__label { font-size: 15px; } .ftr__bottom { font-size: 14px; } }
+.ftr__bottom { margin-top: 8.8rem; padding-top: 3.2rem; border-top: 1px solid rgba(245,243,238,.12); display: flex; justify-content: space-between; font-size: 1.5rem; line-height: 1.35; color: rgba(245,243,238,.48); }
 
 /* =========================================================
    Tablet 768–1024 (px)
