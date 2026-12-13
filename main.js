@@ -222,9 +222,14 @@
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
   });
-  document.querySelectorAll('.hdr__nav a').forEach(a => a.addEventListener('click', () => {
+  const closeMenu = () => {
     hdr.classList.remove('is-open'); burger?.setAttribute('aria-expanded', 'false');
-  }));
+    burger?.setAttribute('aria-label', 'פתיחת תפריט');
+  };
+  document.querySelectorAll('.hdr__nav a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && hdr?.classList.contains('is-open')) { closeMenu(); burger?.focus(); }
+  });
 
   // Mega menu: opens on hover (with a short grace period) or keyboard focus, desktop only
   const megaItem = document.querySelector('.hdr__item--mega');

@@ -4,8 +4,8 @@
    Tablet / mobile: fixed px (rem locked to 10px, layout overrides in px).
    ========================================================= */
 
-@font-face { font-family: "Discovery"; src: url("fonts/discovery-vf.woff2") format("woff2"), url("fonts/Discovery_Fs-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Yael"; src: url("fonts/oh-yael-leibushor.woff2") format("woff2"), url("fonts/OHYaelLeibushor2.0-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Discovery"; src: url("fonts/discovery-vf.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Yael"; src: url("fonts/oh-yael-leibushor.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   --ink: #2c2a3b; --night: #100e1e; --paper: #f5f3ee; --white: #fffefb;
