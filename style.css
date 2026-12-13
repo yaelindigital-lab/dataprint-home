@@ -1097,9 +1097,9 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .rule__vis--dpi b { position: absolute; left: 1.6rem; bottom: 1.4rem; font-size: 1.5rem; font-weight: 700; padding: .4rem 1rem; border-radius: 999px; background: #fff; }
 .bleed { width: 16rem; height: 11rem; border: .2rem dashed var(--pink); display: grid; place-items: center; }
 .bleed i { width: 13rem; height: 8rem; background: var(--teal); border: .2rem solid var(--night); }
-.cmyk { display: flex; }
-.cmyk i { flex: none; width: 9rem; height: 9rem; border-radius: 50%; margin-inline-start: -2.4rem; mix-blend-mode: multiply; }
-.cmyk i:nth-child(1) { background: #00aeef; margin: 0; } .cmyk i:nth-child(2) { background: #ec008c; } .cmyk i:nth-child(3) { background: #ffe100; } .cmyk i:nth-child(4) { background: #231f20; }
+.rule__vis .cmyk { display: flex; }
+.rule__vis .cmyk i { flex: none; width: 9rem; height: 9rem; border-radius: 50%; margin-inline-start: -2.4rem; mix-blend-mode: multiply; }
+.rule__vis .cmyk i:nth-child(1) { background: #00aeef; margin: 0; } .rule__vis .cmyk i:nth-child(2) { background: #ec008c; } .rule__vis .cmyk i:nth-child(3) { background: #ffe100; } .rule__vis .cmyk i:nth-child(4) { background: #231f20; }
 .outl { font-size: 7.2rem; font-weight: 800; color: transparent; -webkit-text-stroke: .15rem var(--night); letter-spacing: .02em; }
 
 .stable { overflow-x: auto; border-radius: 2.8rem; border: 1px solid rgba(16,14,30,.1); }
