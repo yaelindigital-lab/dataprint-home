@@ -1534,6 +1534,10 @@ article.post--x .post__img img { filter: saturate(.85); }
 .tbc-key { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-radius: 999px; background: #fff6bf; border: 2px dashed #f5b800; color: #100e1e; font: 600 14px/1.2 "Heebo", sans-serif; box-shadow: 0 10px 30px rgba(16,14,30,.2); }
 .tbc-key button { padding: 6px 12px; border-radius: 999px; background: #100e1e; color: #fff; font: 600 13px/1 "Heebo", sans-serif; }
 
+.skip { position: fixed; top: 1.2rem; right: 1.2rem; z-index: 1000; padding: 1.2rem 2rem; border-radius: 999px; background: var(--mint); color: var(--night); font-weight: 700; font-size: 1.8rem; transform: translateY(-200%); transition: transform .2s; }
+.skip:focus { transform: none; outline: .3rem solid var(--night); outline-offset: .2rem; }
+main:focus { outline: none; }
+@media (max-width: 1024px) { .skip { font-size: 16px; padding: 10px 18px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-r] { opacity: 1; transform: none; transition: none; }

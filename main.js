@@ -1,6 +1,7 @@
 // Data Print homepage – entrance reveals, swatch fan, header menu, small shop demo
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 
   // Headings: split into words that are revealed one after another, right to left like a brush stroke
   if (!reduce) {
