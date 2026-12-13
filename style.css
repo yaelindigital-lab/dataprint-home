@@ -1423,6 +1423,7 @@ article.post--x .post__img img { filter: saturate(.85); }
 .osum .btn { font-size: 2rem; padding: 1.8rem 2.4rem; }
 .osum__go.is-off { opacity: .4; pointer-events: none; }
 .osum__note { font-size: 1.4rem; text-align: center; color: rgba(16,14,30,.5); }
+.osum__note a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .osum__items { display: flex; flex-direction: column; gap: 1.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid rgba(16,14,30,.1); }
 .osum__items li { display: flex; align-items: center; gap: 1.4rem; }
 .osum__items .door--mini { width: 6rem; height: 6rem; border-radius: 1rem; }
