@@ -1830,3 +1830,10 @@ html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }
     font-size: 1.25em !important; line-height: 1 !important; height: auto !important; margin: 0 !important; white-space: nowrap; }
   main h2:not([class]), main .cform__title, main .upage__title, main .pprep__title { font-size: 26px !important; line-height: 1.2 !important; }
 }
+
+@media (max-width: 767px) {
+  .no-m { display: none; }
+  main h1 .hand, main h2 .hand { padding-inline: 0 !important; }
+  .steps__list { grid-auto-rows: auto !important; grid-template-rows: none !important; }
+  .step { gap: 10px; }
+}
