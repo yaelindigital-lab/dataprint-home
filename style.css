@@ -1262,7 +1262,6 @@ article.post--x .post__img img { filter: saturate(.85); }
 @media (max-width: 1024px) {
   .ihero { padding: 40px var(--px) 100px; }
   .ihero__in { flex-direction: column; align-items: stretch; gap: 40px; }
-  .ihero__lead br { display: none; }
   .ihero__copy { padding-top: 0; gap: 24px; }
   .ihero__title { font-size: 64px; }
   .ihero__lead, .ihero--about .ihero__lead { font-size: 19px; }
@@ -1641,3 +1640,114 @@ html.a11y-text .btn { white-space: normal; max-width: 100%; text-align: center; 
 @media (max-width: 1024px) { html.a11y-text body { overflow-x: auto; } }
 /* high-contrast mode paints every element black; the menu icon is drawn with backgrounds, so keep its lines white */
 html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }
+
+
+/* =========================================================
+   Mobile polish (≤767): centred text, tight headings, two cards a row,
+   bigger fan, floating WhatsApp/call, light animated menu
+   ========================================================= */
+.fab { display: none; }
+@media (max-width: 767px) {
+  /* balanced line breaks */
+  h1, h2, h3, .h2, .lead, [class*="__lead"], [class*="__title"] { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+
+  /* centred text (long reading text, forms and legal pages stay right-aligned) */
+  main, .final, .ftr { text-align: center; }
+  .hero__ctas, .head, .head--cat, .head--works, .head--steps, .head--plist, .chero__copy, .pinfo, .steps__cta,
+  .works__cta, .final, .service__head, .split > *, .ihero, .ihero__in, [class*="__copy"] { align-items: center; }
+  .crumbs, .filters, .chips, .social__row, .hero__rating, .rating { justify-content: center; }
+  .ln, .hand, .hero__title, .h2 { margin-inline: auto; }
+  .art__body, .art__body *, .legal, .legal *, .faq__item, .faqx, .faqx *, form, form *, .cart, .cart *, .co, .co *,
+  .pdesc, .pdesc *, .fpc, .fpc *, .upl, .upl *, .tmpl, .tmpl *, .spine, .spine *, .toc, .toc *, table, .sdes, .sdes *,
+  .pfeat, .pfeat *, .services li, .stiles, .ftiles { text-align: right; }
+  .ftr__grid { justify-items: center; }
+  .stat, .ftr__brand, .ftr__col, .step, .post__body, .cat, .pcard__body { align-items: center; }
+  .work figcaption em { display: none; }
+  .pcard__foot { align-self: center; }
+  [class*="__copy"], [class*="__copy"] > *, [class*="__lead"], .head > *, .pinfo > * { max-width: 100%; }
+  .work figcaption { justify-content: center; text-align: center; }
+  .ftr__grid ul { align-items: center; }
+
+  /* headings: no huge gaps between lines */
+  h1, h2, .h2, [class*="__title"] { line-height: 1.12; }
+  h1 .ln, h2 .ln, .ln, .hand, .ln--hand, .ln--hand2, .ln--hand3, [class*="__title"] .hand { line-height: 1.12 !important; height: auto !important; margin-top: 0 !important; }
+
+  /* two cards a row: home categories, works, product grids */
+  .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bento .cat, .bento .cat--tall { height: 230px; }
+  .bento .cat--xl { grid-column: span 2; height: 260px; }
+  .cat { padding: 14px; }
+  .cat__title, .cat__title--xl { font-size: 19px; line-height: 1.15; }
+  .bento .cat--xl .cat__title--xl { font-size: 26px; }
+  .cat__text, .cat p { font-size: 13px; line-height: 1.35; }
+  .cat__go, .cat .go { width: 36px; height: 36px; }
+  .cat__ghost { display: none; }
+  .works__a, .works__b { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .works__a .work, .works__b .work, .works__a .work--cafe { height: 220px; }
+  .work figcaption { padding: 8px 10px; }
+  .work figcaption b { font-size: 15px; } .work figcaption span { font-size: 12px; }
+  .pgrid, .folio { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pcard { padding: 8px; border-radius: 18px; }
+  .pcard__media { border-radius: 12px; }
+  .pcard__go { width: 34px; height: 34px; left: 8px; top: 8px; }
+  .pcard__go img { width: 14px; height: 14px; }
+  .pcard__badge { right: 8px; top: 8px; font-size: 11px; padding: 4px 8px; }
+  .pcard__soon b { font-size: 20px; }
+  .pcard__body { padding: 12px 4px 4px; gap: 6px; align-items: center; }
+  .pcard__title { font-size: 16px; }
+  .pcard__text { font-size: 13px; line-height: 1.4; }
+  .pcard__foot { font-size: 13px; padding-top: 8px; }
+
+  /* bigger fan */
+  .hero__art { height: 470px; }
+  .fan-wrap { top: -122px; transform: scale(.56); }
+  .fan { --spread: .5; }
+
+  /* floating WhatsApp + call instead of the pause button (the accessibility menu still stops motion) */
+  .still { display: none; }
+  .fab { display: flex; flex-direction: column; gap: 10px; position: fixed; right: 14px; bottom: 14px; z-index: 80; }
+  .fab__btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 22px rgba(16,14,30,.3); transition: transform .3s var(--ease); }
+  .fab__btn:active { transform: scale(.92); }
+  .fab__btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  .fab__btn--wa { background: #1b8a4c; }
+  .fab__btn--call { background: var(--plum); }
+  .fab__btn--wa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #1b8a4c; animation: fab-ping 2.6s ease-out infinite; }
+  .fab__btn--wa { position: relative; }
+  @keyframes fab-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+  html.is-still .fab__btn--wa::after, html.a11y-motion .fab__btn--wa::after { animation: none; display: none; }
+
+  /* light menu that opens with a circular reveal from the burger, links sliding in one after another */
+  .hdr__nav { display: flex !important; position: fixed; top: 73px; right: 0; left: 0; bottom: 0; overflow-y: auto; padding: 18px var(--px) 120px;
+    background: var(--paper); border: 0; visibility: hidden; clip-path: circle(0 at calc(100% - 42px) -36px);
+    transition: clip-path .6s cubic-bezier(.7,0,.2,1), visibility 0s linear .6s; }
+  .hdr.is-open .hdr__nav { visibility: visible; clip-path: circle(150% at calc(100% - 42px) -36px); transition: clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s; }
+  .hdr__nav > a, .hdr__nav .hdr__trigger, .hdr__nav .mega__cat { color: var(--night) !important; border-bottom: 1px solid rgba(16,14,30,.08) !important; }
+  .hdr__nav > a, .hdr__nav .hdr__trigger { font-size: 22px; font-weight: 700; padding: 14px 0; text-align: right; }
+  .hdr__nav .mega .mega__cat { color: rgba(16,14,30,.7) !important; padding: 10px 14px 10px 0; font-size: 17px; }
+  .hdr__nav > *, .hdr__nav .mega__cat { opacity: 0; transform: translateX(40px); transition: opacity .3s, transform .3s; }
+  .hdr.is-open .hdr__nav > *, .hdr.is-open .hdr__nav .mega__cat { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+  .hdr.is-open .hdr__nav > :nth-child(1) { transition-delay: .18s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(1) .mega__cat { transition-delay: .22s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(2) .mega__cat { transition-delay: .26s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(3) .mega__cat { transition-delay: .30s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(4) .mega__cat { transition-delay: .34s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(5) .mega__cat { transition-delay: .38s; }
+  .hdr.is-open .hdr__nav .mega__col:nth-child(6) .mega__cat { transition-delay: .42s; }
+  .hdr.is-open .hdr__nav > :nth-child(2) { transition-delay: .46s; }
+  .hdr.is-open .hdr__nav > :nth-child(3) { transition-delay: .5s; }
+  .hdr.is-open .hdr__nav > :nth-child(4) { transition-delay: .54s; }
+  .hdr.is-open .hdr__nav > :nth-child(5) { transition-delay: .58s; }
+  .hdr.is-open .hdr__nav > :nth-child(6) { transition-delay: .62s; }
+  .hdr.is-open .hdr__nav > :nth-child(7) { transition-delay: .66s; }
+  .hdr.is-open .hdr__nav > :nth-child(8) { transition-delay: .7s; }
+  .hdr.is-open .hdr__burger { background: var(--mint); border-color: var(--mint); }
+  .hdr.is-open .hdr__burger span { background: var(--night); }
+  body:has(.hdr.is-open) { overflow: hidden; }
+  html.a11y-motion .hdr__nav, html.a11y-motion .hdr__nav * { transition: none !important; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hdr__nav, .hdr__nav > *, .hdr__nav .mega__cat { transition: none !important; }
+  .fab__btn--wa::after { display: none; }
+}
+@media print { .fab { display: none !important; } }
