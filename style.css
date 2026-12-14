@@ -1837,3 +1837,39 @@ html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }
   .steps__list { grid-auto-rows: auto !important; grid-template-rows: none !important; }
   .step { gap: 10px; }
 }
+
+/* ---------- inner pages, mobile pass ---------- */
+.feat__badge { display: none !important; }
+@media (max-width: 767px) {
+  /* about */
+  .team { grid-template-columns: 1fr 1fr !important; gap: 14px 10px; }
+  .member { gap: 8px; align-items: center; text-align: center; }
+  .member figcaption b { font-size: 17px; } .member figcaption span { font-size: 13px; }
+  .num { align-items: center; text-align: center; }
+  .num b { text-align: center; }
+  .num span { font-size: 14px; }
+  .icards { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .icards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .icard { padding: 18px 14px; align-items: center; text-align: center; gap: 10px; }
+  .icard h3 { font-size: 19px; }
+  .icard p, .icard li { font-size: 13px; }
+  .icard ul { text-align: right; }
+  /* graphics portfolio */
+  .folio__item--wide { grid-column: 1 / -1; }
+  .folio__item figcaption { right: 8px; left: 8px; bottom: 8px; padding: 8px 10px; border-radius: 12px; }
+  .folio__item figcaption b { font-size: 14px; } .folio__item figcaption span { font-size: 12px; }
+  /* blog */
+  .posts--grid { grid-template-columns: 1fr 1fr !important; gap: 18px 10px; }
+  .posts--grid .post__img { height: 140px; }
+  .posts--grid h3, .posts--grid .post__title { font-size: 16px; line-height: 1.25; }
+  .posts--grid p { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  /* article: the article's own crumb is the title just below, skip it */
+  body[class*="page-article-"] .crumbs i:last-of-type, body[class*="page-article-"] .crumbs span:last-child { display: none; }
+  .ihero .pill { display: none; }
+  /* product tabs fit the screen */
+  .ptabs__bar { display: flex; width: 100%; }
+  .ptabs__bar button { flex: 1 1 0; padding: 10px 6px; font-size: 13px; white-space: normal; }
+  .pprep li, .pprep li * { text-align: right; }
+  /* cart buttons */
+  .osum > .btn { font-size: 13px; }
+}
