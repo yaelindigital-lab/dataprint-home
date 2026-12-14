@@ -1751,3 +1751,72 @@ html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }
   .fab__btn--wa::after { display: none; }
 }
 @media print { .fab { display: none !important; } }
+
+
+/* ---------- round 2 (mobile review) ---------- */
+/* no eyebrow labels anywhere */
+.tag { display: none !important; }
+.hdr__nav-m { display: none; }
+@media (max-width: 1024px) { .hdr__nav > .hdr__nav-m { display: block; } }
+@media (max-width: 767px) {
+  /* hero title: two lines, a bit bigger */
+  .hero__title { font-size: 58px; line-height: 1.08; }
+  .hero__title .ln:nth-child(2), .hero__title .ln:nth-child(3) { display: inline; }
+  .hero__title .ln:nth-child(2)::after { content: " "; }
+  .hero__title .ln:nth-child(1) { display: block; }
+  /* fan spread wider so the labels read */
+  .fan { --spread: .64; }
+  .fan-wrap { transform: scale(.52); top: -128px; }
+  .hero__ctas { align-items: center; }
+  /* rating centred */
+  .rating { align-items: center; padding-right: 0; border-right: 0; text-align: center; }
+  /* video button: down and to the left, away from Meir's label */
+  .video-btn { right: auto; left: 12px; bottom: 12px; }
+  .portrait__label { bottom: 104px; }
+  /* no "read the reviews" button on mobile */
+  .service__head .btn--ghost { display: none; }
+  /* handwritten parts fit one line, tight */
+  .service__title .hand, .steps__title .hand, .works__title .hand { font-size: 46px; white-space: nowrap; }
+  .works__title, .head--works { text-align: center; align-items: center; }
+  .head--works { margin-bottom: 28px; gap: 12px; }
+  .h2 .hand, .h2 .ln { margin-block: 0 !important; }
+  /* stats two a row */
+  .stats__row { flex-direction: row; }
+  .stat { align-items: center; text-align: center; gap: 6px; }
+  .stat--r, .stat--l { padding: 20px 8px; border-bottom: 0; }
+  .stat--r { border-left: 1px solid rgba(245,243,238,.12); }
+  .stat b { font-size: 40px; }
+  .stat b small { font-size: 26px; }
+  .stat > span { font-size: 14px; line-height: 1.35; }
+  /* steps two a row */
+  .steps__list { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .step { padding: 16px 12px; align-items: center; text-align: center; }
+  .step h3, .step b { font-size: 17px; }
+  .step p { font-size: 13px; line-height: 1.4; }
+  /* several buttons: one row, smaller */
+  .steps__cta, .ihero__ctas, .pcta { flex-direction: row !important; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 8px; }
+  .steps__cta .btn, .ihero__ctas .btn, .pcta .btn { flex: 1 1 0; min-width: 0; padding: 10px 10px 10px 8px; font-size: 14px; gap: 6px; white-space: normal; text-align: center; justify-content: center; line-height: 1.2; }
+  .steps__cta .btn__arrow, .ihero__ctas .btn__arrow, .pcta .btn__arrow { width: 28px; height: 28px; flex: none; }
+  .steps__cta { flex-wrap: wrap !important; }
+  .steps__note { flex-basis: 100%; text-align: center; }
+  /* inner page headings: tight */
+  .ihero__title, .chero__title, .phero__title, .ihero__title .hand, .chero__title .hand { line-height: 1.08 !important; }
+  .ihero__title .hand, .chero__title .hand, .phero__title .hand { display: inline; margin: 0 !important; }
+}
+@media (max-width: 767px) {
+  .step { min-height: 0; height: auto; padding-bottom: 18px; }
+  .h2 .hand--block, .blog__title .hand { line-height: 1.05 !important; margin-top: 2px !important; }
+}
+@media (max-width: 767px) {
+  .pcta { flex-wrap: wrap !important; }
+  .pcta .pcta__note { order: 3; flex-basis: 100%; }
+  .sdes__panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .sdes__panel > * { grid-column: 1 / -1; min-width: 0; }
+  .sdes__panel > .sdes__add, .sdes__panel > .sdes__wa { grid-column: auto; padding: 12px 10px; font-size: 14px; gap: 6px; white-space: normal; text-align: center; justify-content: center; line-height: 1.2; }
+  .sdes__panel > .sdes__add .btn__arrow { width: 28px; height: 28px; }
+}
+@media (max-width: 767px) {
+  .osum { display: grid; grid-template-columns: 1fr 1fr; }
+  .osum > * { grid-column: 1 / -1; min-width: 0; }
+  .osum > .btn { grid-column: auto; padding: 12px 10px; font-size: 14px; gap: 6px; white-space: normal; text-align: center; justify-content: center; line-height: 1.2; }
+}
