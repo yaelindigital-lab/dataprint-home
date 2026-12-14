@@ -1820,3 +1820,13 @@ html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }
   .osum > * { grid-column: 1 / -1; min-width: 0; }
   .osum > .btn { grid-column: auto; padding: 12px 10px; font-size: 14px; gap: 6px; white-space: normal; text-align: center; justify-content: center; line-height: 1.2; }
 }
+
+/* ---------- mobile headings: one size, tight lines (main hero title excluded) ---------- */
+@media (max-width: 767px) {
+  main .h2, main .final__title, .final__title, main .ihero__title:not(.ihero__title--art), main .phero__title, main .chero__title {
+    font-size: 38px !important; line-height: 1.08 !important; height: auto !important; }
+  main .h2 .ln, .final__title .ln, main .ihero__title .ln, main .chero__title .ln, main .phero__title .ln { line-height: 1.08 !important; height: auto !important; margin: 0 !important; }
+  main .h2 .hand, .final__title .hand, main .ihero__title .hand, main .chero__title .hand, main .phero__title .hand {
+    font-size: 1.25em !important; line-height: 1 !important; height: auto !important; margin: 0 !important; white-space: nowrap; }
+  main h2:not([class]), main .cform__title, main .upage__title, main .pprep__title { font-size: 26px !important; line-height: 1.2 !important; }
+}
