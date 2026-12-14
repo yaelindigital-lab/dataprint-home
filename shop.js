@@ -5,7 +5,11 @@
   const FONTS = { bold: 'בולד', hand: 'כתב יד', classic: 'קלאסי', narrow: 'צר', round: 'עגול', light: 'עדין' };
   const COLORS = { white: 'לבן', black: 'שחור', wood: 'עץ', mint: 'מנטה', magenta: "מג'נטה", silver: 'כסוף' };
   const SIZES = { s: ['20×10', 149], m: ['30×12', 189], l: ['40×15', 229] };
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  // the cart is stored in the browser and can be edited there, so every item is checked and priced from SIZES again
+  const clean = it => it && typeof it === 'object' && FONTS[it.font] && COLORS[it.color] && SIZES[it.size] && typeof it.text === 'string'
+    ? { ...it, text: it.text.slice(0, 60), sub: typeof it.sub === 'string' ? it.sub.slice(0, 60) : '', qty: Math.min(99, Math.max(1, Math.floor(+it.qty) || 1)), price: SIZES[it.size][1] }
+    : null;
+  const load = () => { try { const c = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(c) ? c.map(clean).filter(Boolean) : []; } catch { return []; } };
   const save = c => { localStorage.setItem(KEY, JSON.stringify(c)); badge(); };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const money = n => n.toLocaleString('he-IL');
@@ -132,10 +136,22 @@
       data['מספר הזמנה'] = no;
       data['פריטים'] = cart.map(it => `${it.qty}× שלט לדלת – ${desc(it)} – ${it.price * it.qty} ₪`).join('\n');
       data['סה"כ'] = sum + ' ₪';
+      if (data._honey) return; // bot trap filled in
       const btn = co.querySelector('[type=submit]'); btn.disabled = true;
+      let ok = false;
       try {
-        await fetch(co.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
-      } catch { /* order is still shown; the team follows up by phone */ }
+        const r = await fetch(co.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && String(j.success) !== 'false';
+      } catch { ok = false; }
+      if (!ok) {
+        // keep the cart and tell the customer, so an order is never lost quietly
+        btn.disabled = false;
+        err.hidden = false;
+        err.innerHTML = 'ההזמנה לא נשלחה. הסל נשמר - נסו שוב בעוד כמה דקות, או <a href="https://wa.me/97235703020" target="_blank" rel="noopener">שלחו לנו את ההזמנה בוואטסאפ</a>.';
+        err.scrollIntoView({ block: 'center' });
+        return;
+      }
       sessionStorage.setItem('dp-order', JSON.stringify({ no, mail: data['אימייל'] }));
       localStorage.removeItem(KEY);
       location.href = 'thank-you.html';
