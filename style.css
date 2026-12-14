@@ -1622,3 +1622,22 @@ main:focus { outline: none; }
 .still:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
 .is-still .marquee__track, .is-still .clients__track { animation-play-state: paused !important; }
 @media print { .still { display: none; } }
+
+/* Accessibility widget colours - from pick-color.mjs, passes on light and dark sections */
+:root { --a11y-accent: #629b90; --a11y-ink: #121217; --a11y-accent-panel: #629b90; }
+.a11y-root { font-family: "Discovery", "Heebo", sans-serif; }
+
+/* Widget "text size" on this layout. The widget zooms the page; the desktop layout is sized from the
+   viewport width, so zoom alone would make the page wider than the screen. Dividing rem by the zoom keeps
+   the layout inside the screen, while text with a px floor (all body text) still grows. */
+@media (min-width: 1025px) {
+  html.a11y-text { font-size: calc(100vw / 192 / var(--a11y-text)); }
+}
+/* the header keeps its size so menu, cart and buttons stay on screen; its text is already large */
+html.a11y-text body > header.hdr { zoom: 1; }
+/* long button labels wrap instead of running off a zoomed small screen */
+html.a11y-text .btn { white-space: normal; max-width: 100%; text-align: center; }
+/* small screens: the px layout cannot reflow at 150-200%, so let it scroll sideways rather than cut content off */
+@media (max-width: 1024px) { html.a11y-text body { overflow-x: auto; } }
+/* high-contrast mode paints every element black; the menu icon is drawn with backgrounds, so keep its lines white */
+html.a11y-contrast #top .hdr__burger span { background-color: #fff !important; }

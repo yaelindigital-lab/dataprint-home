@@ -192,7 +192,7 @@
       let k = sws.length, timer = null, stopped = false;
       const tick = () => {
         sws.forEach(s => s.classList.remove('is-lift'));
-        if (document.documentElement.classList.contains('is-still')) return;
+        if (/\b(is-still|a11y-motion)\b/.test(document.documentElement.className)) return;
         k = (k - 1 + sws.length) % sws.length;
         sws[k].classList.add('is-lift');
       };
@@ -220,6 +220,16 @@
       document.querySelectorAll('video[autoplay]').forEach(v => on ? v.pause() : v.play().catch(() => {}));
     });
     document.body.append(btn);
+  }
+
+  // Widget "stop motion" also stops what CSS can't: background videos (the fan checks the class itself)
+  if (!reduce) {
+    const vids = [...document.querySelectorAll('video[autoplay]')];
+    let was = false;
+    new MutationObserver(() => {
+      const still = /\b(is-still|a11y-motion)\b/.test(document.documentElement.className);
+      if (still !== was) { was = still; vids.forEach(v => still ? v.pause() : v.play().catch(() => {})); }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   }
 
   // Video button: play the YouTube video in a lightbox
