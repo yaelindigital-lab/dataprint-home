@@ -192,12 +192,34 @@
       let k = sws.length, timer = null, stopped = false;
       const tick = () => {
         sws.forEach(s => s.classList.remove('is-lift'));
+        if (document.documentElement.classList.contains('is-still')) return;
         k = (k - 1 + sws.length) % sws.length;
         sws[k].classList.add('is-lift');
       };
       setTimeout(() => { if (!stopped) timer = setInterval(tick, 2200); }, 2000);
       fan.addEventListener('pointerenter', () => { stopped = true; clearInterval(timer); sws.forEach(s => s.classList.remove('is-lift')); });
     }
+  }
+
+  // Pause-all-motion button (WCAG 2.2.2): only on pages that have moving content
+  const movers = document.querySelectorAll('.marquee__track, .clients__track, #fan, video[autoplay]');
+  if (movers.length && !reduce) {
+    const ico = on => on
+      ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'still';
+    const paint = on => {
+      btn.setAttribute('aria-pressed', on);
+      btn.innerHTML = ico(on) + (on ? 'הפעלת תנועה' : 'עצירת תנועה');
+    };
+    paint(false);
+    btn.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('is-still');
+      paint(on);
+      document.querySelectorAll('video[autoplay]').forEach(v => on ? v.pause() : v.play().catch(() => {}));
+    });
+    document.body.append(btn);
   }
 
   // Video button: play the YouTube video in a lightbox

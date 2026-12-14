@@ -144,7 +144,7 @@ ul { list-style: none; }
 .rating span { font-size: 1.4rem; line-height: 1.35; color: rgba(255,255,255,.55); white-space: nowrap; }
 
 .clients { width: 79.8rem; max-width: 100%; border-top: 1px solid rgba(245,243,238,.12); padding-top: 3.2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
-.clients p { font-size: 1.8rem; line-height: 1.4; color: rgba(245,243,238,.5); }
+.clients p { font-size: 1.8rem; line-height: 1.4; color: rgba(245,243,238,.58); }
 .clients__view { position: relative; width: 100%; height: 6.4rem; overflow: hidden; }
 .clients__track { display: flex; width: max-content; animation: logos 32s linear infinite; }
 .clients__set { display: flex; gap: 2.4rem; padding-left: 2.4rem; }
@@ -460,7 +460,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .ftr__grid { display: flex; justify-content: space-between; align-items: flex-start; }
 .ftr__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.8rem; }
 .ftr__brand img { width: 14.5rem; height: 6rem; object-fit: contain; }
-.ftr__brand p { width: 32rem; font-size: 1.8rem; line-height: 1.4; color: rgba(245,243,238,.48); }
+.ftr__brand p { width: 32rem; font-size: 1.8rem; line-height: 1.4; color: rgba(245,243,238,.58); }
 .cmyk { display: flex; width: 17.6rem; height: .8rem; border-radius: .3rem; overflow: hidden; }
 .cmyk i { flex: 1; }
 .ftr__col { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; white-space: nowrap; }
@@ -476,7 +476,7 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .social a:hover, .social a:focus-visible { background: var(--mint); color: var(--night); transform: translateY(-.3rem); }
 .social svg { width: 2.4rem; height: 2.4rem; }
 @media (max-width: 1024px) { .social a { width: 48px; height: 48px; } .social svg { width: 22px; height: 22px; } .social__label { font-size: 15px; } .ftr__bottom { font-size: 14px; } }
-.ftr__bottom { margin-top: 8.8rem; padding-top: 3.2rem; border-top: 1px solid rgba(245,243,238,.12); display: flex; justify-content: space-between; font-size: 1.5rem; line-height: 1.35; color: rgba(245,243,238,.48); }
+.ftr__bottom { margin-top: 8.8rem; padding-top: 3.2rem; border-top: 1px solid rgba(245,243,238,.12); display: flex; justify-content: space-between; font-size: 1.5rem; line-height: 1.35; color: rgba(245,243,238,.58); }
 
 /* =========================================================
    Tablet 768–1024 (px)
@@ -1141,6 +1141,9 @@ main > .sec:nth-of-type(8) { z-index: 8; } main > .sec:nth-of-type(9) { z-index:
 .upl__pick { margin-top: 6px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(16,14,30,.24); font-size: 15px; font-weight: 600; }
 .upl__note--dark { color: rgba(16,14,30,.56); }
 .upl__note--dark a { color: var(--teal); }
+.upl__legal { font-size: 12.5px; line-height: 1.5; color: rgba(245,243,238,.74); }
+.upl__legal.upl__note--dark { color: rgba(16,14,30,.72); }
+.upl__legal a { color: inherit; text-decoration: underline; }
 .upl__done--light p { font-size: 18px; color: rgba(16,14,30,.68); }
 
 .faqx { display: grid; grid-template-columns: 1fr 40rem; gap: 6.4rem; align-items: start; }
@@ -1608,3 +1611,13 @@ main:focus { outline: none; }
   .btn::before, .plate { transition: none; }
   .chero__art img, .pcard.is-pop, .faq__item[open] p { animation: none; }
 }
+
+/* Contrast: handwriting words on light sections (WCAG 1.4.3, at least 3:1 for large text) */
+.sec--white .hand, .sec--sky .hand, .sec--sage .hand { color: #2a8c7d; }
+
+/* Pause-all-motion button */
+.still { position: fixed; right: 16px; bottom: 16px; z-index: 80; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(245,243,238,.35); border-radius: 999px; background: var(--night); color: var(--paper); font: 600 14px/1 "Discovery", sans-serif; cursor: pointer; box-shadow: 0 6px 20px rgba(16,14,30,.25); }
+.still:hover { background: var(--ink); }
+.still:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.is-still .marquee__track, .is-still .clients__track { animation-play-state: paused !important; }
+@media print { .still { display: none; } }
